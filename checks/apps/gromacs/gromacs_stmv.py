@@ -59,11 +59,10 @@ class lumi_gromacs_stmv(rfm.RunOnlyRegressionTest):
                 self.modules = ['GROMACS/2025.4-cpeAMD-25.03-HeFFTe-rocm', 'rocm/6.3.4', 'AdaptiveCpp/25.10']
                 self.tags = {'benchmark', 'production', 'contrib', 'gpu', 'performance'}
             case 'testing':
-                #self.modules = ['GROMACS/2026.3-cpeAMD-26.03-HeFFTe-rocm-sycl', 'rocm/7.0.3','AdaptiveCpp/25.10.0']
-                self.modules = ['GROMACS', 'rocm/7.0.3','AdaptiveCpp/25.10.0']
+                self.modules = ['GROMACS', 'rocm/7.2.4','AdaptiveCpp/25.10.0']
                 self.tags = {'benchmark', 'testing', 'contrib', 'gpu'}
             case 'hip_branch':
-                self.modules = ['GROMACS', 'rocm/7.0.3']
+                self.modules = ['GROMACS', 'rocm/7.2.4']
                 self.tags = {'benchmark', 'testing', 'contrib', 'gpu', 'performance'}
 
     @run_after('init')

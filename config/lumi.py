@@ -1,5 +1,5 @@
 project = 'project_462000008'
-ccpe_image = 'ccpe/26.03-noRocm-SP7-LUMI'
+ccpe_image = 'ccpe/26.03-rocm-7.2.4-SP7-LUMI'
 
 site_configuration = {
     'systems': [
