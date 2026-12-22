@@ -13,7 +13,7 @@ class lumi_build_comm_scope(rfm.CompileOnlyRegressionTest):
     @run_before('compile')
     def do_cmake(self):
         self.prebuild_cmds = ['git submodule update --init --recursive']
-        self.build_system.config_opts = ['--fresh', '-DCMAKE_C_COMPILER=amdclang', '-DCMAKE_CXX_COMPILER=hipcc', '-DSCOPE_ARCH_MI250X=ON', '-DSCOPE_USE_NUMA=ON', '-DCMAKE_CXX_FLAGS="-D__HIP_PLATFORM_AMD__ -fopenmp"']
+        self.build_system.config_opts = ['--fresh', '-DCMAKE_C_COMPILER=amdclang', '-DCMAKE_CXX_COMPILER=hipcc', '-DSCOPE_ARCH_MI250X=ON', '-DSCOPE_USE_NUMA=ON', '-DCMAKE_CXX_FLAGS="-D__HIP_PLATFORM_AMD__ -fopenmp"', '-DCMAKE_POLICY_VERSION_MINIMUM=3.5']
         self.build_system.builddir = 'build'
         self.build_system.max_concurrency = 16
 

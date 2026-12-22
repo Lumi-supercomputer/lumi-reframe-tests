@@ -10,8 +10,8 @@ class rccl_test_allreduce(rfm.RegressionTest):
     build_system = 'CMake'
     repo_name = 'rccl-tests'
     valid_systems = ['lumi:gpu']
-    valid_prog_environs = ['PrgEnv-amd']
-    modules =['rocm', 'aws-ofi-nccl/1.18.0-rocm']
+    valid_prog_environs = ['builtin']
+    modules =['aws-ofi-nccl/1.23.0-rocm']
     num_tasks = 16
     num_tasks_per_node = 8
     num_gpus_per_node = 8
@@ -34,16 +34,18 @@ class rccl_test_allreduce(rfm.RegressionTest):
         self.build_system.builddir = 'build'
         self.build_system.flags_from_environ= False
         self.build_system.config_opts = ['-DCMAKE_C_COMPILER=${ROCM_PATH}/bin/amdclang', '-DCMAKE_CXX_COMPILER=${ROCM_PATH}/bin/amdclang++', '-DUSE_MPI=ON', '-DAMDGPU_TARGETS="gfx90a"', '-DGPU_TARGETS="gfx90a"', '-DROCM_PATH=${ROCM_PATH}', '-DCMAKE_PREFIX_PATH=${ROCM_PATH}/lib/cmake/hip'] 
-        self.build_system.make_opts = ['VERBOSE=1', '-j8']
+        self.build_system.build_opts = ['VERBOSE=1', '-j8']
 
     @run_after('init')
     def set_variables(self):
         self.env_vars = {
-            'NCCL_DEBUG': 'INFO',
+            'NCCL_DEBUG': 'WARN',
             'NCCL_SOCKET_IFNAME': 'hsn0,hsn1,hsn2,hsn3',
             'NCCL_NET_GDR_LEVEL': '3',
+            'NCCL_DMABUF_ENABLE': '1',
+            'NCCL_NET_PLUGIN': 'librccl-net-ofi.so',
             'FI_CXI_DISABLE_HOST_REGISTER': '1',
-            'FI_MR_CACHE_MONITOR': 'userfaultfd',
+            'FI_MR_CACHE_MONITOR': 'kdreg2',
         }
     
     @run_before('run')
